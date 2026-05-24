@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ELEVATE - Fluid developer workspace designed with zero friction and high-performance interactive animations.">
+  <title>ELEVATE — Defying Gravity in Software Engineering</title>
+
+  <!-- Google Fonts - Outfit for headings & Inter for body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Floating pointer glow background -->
+  <div id="pointer-glow" class="pointer-glow" aria-hidden="true"></div>
+
+  <!-- Header Navigation -->
+  <header class="main-header" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="brand-logo" id="brand-link">
+        <span class="logo-circle" aria-hidden="true"></span>
+        <span id="brand-name">ELEVATE</span>
+      </a>
+      <nav class="nav-menu" id="nav-menu" aria-label="Main Navigation">
+        <!-- Dynamically injected links -->
+      </nav>
+      <div class="nav-actions">
+        <button id="theme-toggle" class="btn-theme-toggle" aria-label="Toggle Light/Dark Theme">
+          <svg class="theme-icon-sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="theme-icon-moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a href="#" class="btn btn-nav btn-glow" id="nav-cta">Launch Workspace</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content wrapper -->
+  <main>
+    
+    <!-- Hero Section -->
+    <section class="hero-section" id="overview">
+      <!-- Full screen particle physics canvas -->
+      <div class="canvas-container">
+        <canvas id="gravity-canvas"></canvas>
+        <div class="ambient-glow" id="ambient-glow" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="badge-wrapper animate-fade-in">
+          <span class="badge" id="hero-badge">PREVIEW</span>
+        </div>
+        
+        <h1 class="hero-title animate-slide-up">
+          <span id="hero-title-prefix">Build with</span>
+          <span class="text-glow" id="hero-title-glow">Zero Friction</span>
+        </h1>
+        
+        <p class="hero-desc animate-fade-in-delayed" id="hero-desc">
+          Experience the first highly-fluid developer interface designed with anti-gravity mechanics. Delegate complex codebases to autonomous agents and watch them execute at terminal velocity.
+        </p>
+        
+        <div class="hero-actions animate-fade-in-delayed">
+          <a href="#workspace" class="btn btn-primary btn-glow" id="hero-primary-cta">Get Started Free</a>
+          <a href="#features" class="btn btn-secondary" id="hero-secondary-cta">Read Documentation</a>
+        </div>
+      </div>
+      
+      <!-- Subtle downward scroll prompt -->
+      <a href="#workspace" class="scroll-down-indicator" aria-label="Scroll Down">
+        <span class="mouse-icon" aria-hidden="true">
+          <span class="wheel"></span>
+        </span>
+      </a>
+    </section>
+
+    <!-- Workspace Section (Mock IDE Simulator) -->
+    <section class="workspace-section" id="workspace">
+      <div class="container">
+        <div class="section-header scroll-reveal">
+          <h2 id="workspace-title" class="section-title">Immersive Workspace Simulator</h2>
+          <p id="workspace-sub" class="section-desc">Watch Elevate's agents think, code, test, and deploy in real-time.</p>
+        </div>
+
+        <!-- The Glassmorphic IDE Frame -->
+        <div class="ide-container scroll-reveal">
+          
+          <!-- IDE Header/Window Controls -->
+          <div class="ide-header">
+            <div class="window-controls">
+              <span class="control dot-red" aria-hidden="true"></span>
+              <span class="control dot-yellow" aria-hidden="true"></span>
+              <span class="control dot-green" aria-hidden="true"></span>
+            </div>
+            <div class="ide-title-bar">
+              <span class="ide-tab-active" id="ide-active-tab-title">agent.js</span>
+            </div>
+            <div class="ide-status-pill">
+              <span class="pulse-indicator status-ready" id="agent-status-dot"></span>
+              <span id="agent-status-text">Agent Idle</span>
+            </div>
+          </div>
+
+          <!-- IDE Main Workspace Area -->
+          <div class="ide-main">
+            
+            <!-- Left Panel: File Explorer -->
+            <aside class="file-explorer" aria-label="File Explorer">
+              <div class="panel-header">WORKSPACE</div>
+              <ul class="file-tree" id="ide-file-tree">
+                <!-- Dynamically Hydrated File Explorer Items -->
+              </ul>
+            </aside>
+
+            <!-- Center Panel: Coding Window -->
+            <div class="editor-window">
+              <div class="editor-header">
+                <div class="editor-tabs" id="editor-tabs">
+                  <!-- File tabs hydrated here -->
+                </div>
+              </div>
+              <div class="editor-content-wrapper">
+                <pre class="line-numbers" aria-hidden="true"><code id="editor-line-numbers">1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15</code></pre>
+                <div class="code-area">
+                  <pre><code id="editor-code" class="language-js"></code></pre>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Panel: Agent Brain Console -->
+            <aside class="agent-console" aria-label="Agent Brain Console">
+              <div class="panel-header">AGENT NEURAL LOGS</div>
+              <div class="agent-console-body">
+                <div class="thought-bubble-container">
+                  <div class="thought-label">CURRENT THOUGHTS</div>
+                  <div class="thought-content" id="agent-thoughts">
+                    Awaiting command. Click "Trigger Agent Process" below to start simulating the workflow.
+                  </div>
+                </div>
+                
+                <div class="agent-actions-panel">
+                  <button class="btn btn-action btn-glow" id="btn-trigger-agent">
+                    <span class="btn-text">Run Agent Workflow</span>
+                    <span class="glow-layer"></span>
+                  </button>
+                  <button class="btn btn-action-secondary" id="btn-reset-agent">Reset Workspace</button>
+                </div>
+
+                <div class="thought-label">ACTIVE OPERATIONS</div>
+                <div class="operation-list" id="agent-operations">
+                  <div class="operation-item" id="op-step-1">
+                    <span class="op-status status-pending">●</span>
+                    <span class="op-name">Analyze Intent</span>
+                  </div>
+                  <div class="operation-item" id="op-step-2">
+                    <span class="op-status status-pending">●</span>
+                    <span class="op-name">Scaffold Codebase</span>
+                  </div>
+                  <div class="operation-item" id="op-step-3">
+                    <span class="op-status status-pending">●</span>
+                    <span class="op-name">Initialize Canvas</span>
+                  </div>
+                  <div class="operation-item" id="op-step-4">
+                    <span class="op-status status-pending">●</span>
+                    <span class="op-name">Verify Accessibility</span>
+                  </div>
+                  <div class="operation-item" id="op-step-5">
+                    <span class="op-status status-pending">●</span>
+                    <span class="op-name">Global Deploy</span>
+                  </div>
+                </div>
+              </div>
+            </aside>
+          </div>
+
+          <!-- Bottom Panel: Interactive Terminal Window -->
+          <div class="terminal-window">
+            <div class="terminal-header">
+              <span>TERMINAL</span>
+              <span class="terminal-action-text" id="terminal-status">bash (ready)</span>
+            </div>
+            <div class="terminal-content" id="terminal-content">
+              <div class="terminal-line text-muted">ELEVATE CLI v2.4.0 Initialized. Ready for task delegation.</div>
+              <div class="terminal-line" id="terminal-prompt-line">
+                <span class="prompt-prefix">ajay@elevate-workspace:~$</span> <span class="cursor-blink">_</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Grid Section -->
+    <section class="features-section" id="features">
+      <div class="container">
+        <div class="section-header scroll-reveal">
+          <h2 id="features-title" class="section-title">Engineered for Weightless Creation</h2>
+          <p id="features-sub" class="section-desc">Under the hood of a fluid design system built for maximum visual responsiveness.</p>
+        </div>
+
+        <div class="features-grid" id="features-container">
+          <!-- Dynamically Hydrated Feature Cards -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Scrollytelling Segment -->
+    <section class="scrollytelling-section" id="architecture">
+      <div class="container scrolly-grid">
+        
+        <!-- Left Side: Scrolling Panel Columns -->
+        <div class="scrolly-text-column" id="scrolly-text-container">
+          <!-- Dynamically Hydrated Scrolling Steps -->
+        </div>
+
+        <!-- Right Side: Stationary Visual Stage -->
+        <div class="scrolly-visual-stage" id="scrolly-visual-stage">
+          <div class="visual-orb-container">
+            <div class="visual-ambient-glow" id="visual-glow"></div>
+            
+            <!-- Abstract dynamic graphic configurations -->
+            <div class="svg-stage-container">
+              <svg viewBox="0 0 400 400" width="100%" height="100%" class="stage-svg" aria-hidden="true">
+                <!-- Background orbit paths -->
+                <circle cx="200" cy="200" r="140" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="2" />
+                <circle cx="200" cy="200" r="90" fill="none" stroke="rgba(255,255,255,0.03)" stroke-dasharray="4 6" stroke-width="1.5" />
+                
+                <!-- Orbiting node elements -->
+                <g id="svg-nodes">
+                  <circle cx="200" cy="200" r="24" class="svg-center-node" />
+                  <circle cx="200" cy="60" r="8" class="svg-orbit-node node-1" />
+                  <circle cx="340" cy="200" r="6" class="svg-orbit-node node-2" />
+                  <circle cx="200" cy="340" r="8" class="svg-orbit-node node-3" />
+                  <circle cx="60" cy="200" r="10" class="svg-orbit-node node-4" />
+                </g>
+
+                <!-- Dynamic geometric connecting vectors -->
+                <path d="M 200 200 L 200 60 M 200 200 L 340 200 M 200 200 L 200 340 M 200 200 L 60 200" class="svg-vectors" />
+              </svg>
+            </div>
+            
+            <!-- Floating math-driven dynamic nodes -->
+            <div class="interactive-stage-label" id="stage-card-label">01 / ANALYZE</div>
+            <div class="interactive-stage-details" id="stage-card-details">Parsing intents, building local scopes...</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="main-footer">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <a href="#" class="brand-logo">
+          <span class="logo-circle" aria-hidden="true"></span>
+          <span>ELEVATE</span>
+        </a>
+        <p class="footer-copyright" id="footer-copyright">© 2026 ELEVATE. All rights reserved.</p>
+      </div>
+      <div class="footer-links" id="footer-links-container">
+        <!-- Dynamically Hydrated Links -->
+      </div>
+    </div>
+  </footer>
+
+  <!-- Site Config and App Scripts -->
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
