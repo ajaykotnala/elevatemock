@@ -1,3 +1,20 @@
+require("dotenv").config();
+const http = require("http");
+const { neon } = require("@neondatabase/serverless");
+
+const sql = neon(process.env.DATABASE_URL);
+
+const requestHandler = async (req, res) => {
+  const result = await sql`SELECT version()`;
+  const { version } = result[0];
+  res.writeHead(200, { "Content-Type": "text/plain" });
+  res.end(version);
+};
+
+http.createServer(requestHandler).listen(3000, () => {
+  console.log("Server running at http://localhost:3000");
+});
+
 /**
  * ElevateMock - Main Application Controller
  * Handles dynamic content hydration, Canvas anti-gravity physics,
@@ -24,7 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ==========================================================================
      1. Dynamic Content Hydration Layer
      ========================================================================== */
-  
+
   function hydrateContent() {
     // Brand Logos & Names
     const brandNameEl = document.getElementById("brand-name");
@@ -32,7 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (brandNameEl && config.brand) {
       brandNameEl.textContent = config.brand.name;
     }
-    
+
     // Header Links
     const navMenu = document.getElementById("nav-menu");
     if (navMenu && config.brand && config.brand.navLinks) {
@@ -68,7 +85,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (heroDesc) heroDesc.textContent = config.hero.description;
       if (heroPrimary) heroPrimary.textContent = config.hero.primaryCta;
       if (heroSecondary) heroSecondary.textContent = config.hero.secondaryCta;
-      
+
       const ambientGlow = document.getElementById("ambient-glow");
       if (ambientGlow) ambientGlow.style.background = `radial-gradient(circle, ${config.hero.glowColor}, transparent 70%)`;
     }
@@ -94,7 +111,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (config.features) {
       if (featuresTitle) featuresTitle.textContent = config.features.sectionTitle;
       if (featuresSub) featuresSub.textContent = config.features.sectionSub;
-      
+
       if (featuresContainer && config.features.items) {
         featuresContainer.innerHTML = "";
         config.features.items.forEach(feat => {
@@ -102,7 +119,7 @@ document.addEventListener("DOMContentLoaded", () => {
           card.className = "glass-card feature-card";
           card.style.setProperty("--card-accent", feat.color);
           card.style.animationDelay = feat.delay;
-          
+
           card.innerHTML = `
             <div class="feature-icon-wrapper">
               <span>${feat.icon}</span>
@@ -135,7 +152,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // Footer Hydration
     const footerCopyright = document.getElementById("footer-copyright");
     const footerLinksContainer = document.getElementById("footer-links-container");
-    
+
     if (config.footer) {
       if (footerCopyright) footerCopyright.textContent = config.footer.copyright;
       if (footerLinksContainer && config.footer.links) {
@@ -156,17 +173,17 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ==========================================================================
      2. Dynamic Fluid Pointer Glow Controller
      ========================================================================== */
-  
+
   const pointerGlow = document.getElementById("pointer-glow");
-  
+
   window.addEventListener("pointermove", (e) => {
     const x = e.clientX;
     const y = e.clientY;
-    
+
     // Set variables globally on document body
     document.documentElement.style.setProperty("--mouse-x", `${x}px`);
     document.documentElement.style.setProperty("--mouse-y", `${y}px`);
-    
+
     if (pointerGlow) {
       pointerGlow.style.transform = `translate(${x - 300}px, ${y - 300}px)`;
     }
@@ -175,14 +192,14 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ==========================================================================
      3. High-Performance 2D Canvas Particle Orb (Antigravity Simulator)
      ========================================================================== */
-  
+
   const canvas = document.getElementById("gravity-canvas");
   if (canvas && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const ctx = canvas.getContext("2d");
     let animationId;
     let particles = [];
     let backgroundDrifters = [];
-    
+
     const center = { x: 0, y: 0 };
     const mouse = { x: null, y: null, targetX: null, targetY: null, isHovering: false };
     const clickForce = { active: false, x: 0, y: 0, radius: 180, strength: 0 };
@@ -197,7 +214,7 @@ document.addEventListener("DOMContentLoaded", () => {
       canvas.width = rect.width * dpr;
       canvas.height = rect.height * dpr;
       ctx.scale(dpr, dpr);
-      
+
       center.x = rect.width / 2;
       center.y = rect.height / 2;
     }
@@ -214,20 +231,20 @@ document.addEventListener("DOMContentLoaded", () => {
         this.radius = 80 + Math.random() * 260;
         this.rx = this.radius;
         this.ry = this.radius * (0.3 + Math.random() * 0.2); // elliptical squish
-        
+
         this.speed = (0.3 + Math.random() * 0.7) * baseOrbSpeed;
         this.baseSize = 0.8 + Math.random() * 1.6;
         this.size = this.baseSize;
-        
+
         // Tilt particle coordinate space
         this.tilt = Math.PI / 6; // 30-degree orbital rotation tilt
-        
+
         // Hover/repulsion dynamics
         this.x = 0;
         this.y = 0;
         this.vx = 0;
         this.vy = 0;
-        
+
         // Sparkle properties
         this.opacity = 0.2 + Math.random() * 0.7;
         const brandHues = [217, 5, 44, 145]; // Google Blue, Red, Yellow, Green HSL hues
@@ -237,21 +254,21 @@ document.addEventListener("DOMContentLoaded", () => {
       update() {
         // Step 1: Base math orbit equations around center
         this.angle += this.speed;
-        
+
         const cosT = Math.cos(this.angle);
         const sinT = Math.sin(this.angle);
-        
+
         // Elliptical plane coordinates
         const lx = cosT * this.rx;
         const ly = sinT * this.ry;
-        
+
         // Apply 3D coordinate skew/tilt rotation
         const rx3d = lx * Math.cos(this.tilt) - ly * Math.sin(this.tilt);
         const ry3d = lx * Math.sin(this.tilt) + ly * Math.cos(this.tilt);
-        
+
         let targetX = center.x + rx3d;
         let targetY = center.y + ry3d;
-        
+
         // Step 2: Apply click force modifiers
         if (clickForce.active) {
           const dx = this.x - clickForce.x;
@@ -281,7 +298,7 @@ document.addEventListener("DOMContentLoaded", () => {
         // Apply friction to force impulses and merge with base target coordinates
         this.vx *= 0.92;
         this.vy *= 0.92;
-        
+
         this.x = targetX + this.vx;
         this.y = targetY + this.vy;
 
@@ -322,7 +339,7 @@ document.addEventListener("DOMContentLoaded", () => {
       update() {
         this.y -= this.speedY; // Rise against gravity
         this.x += this.speedX;
-        
+
         // Boundary wraps
         if (this.y < -10 || this.x < -10 || this.x > (canvas.width / (window.devicePixelRatio || 1)) + 10) {
           this.reset(false);
@@ -375,7 +392,7 @@ document.addEventListener("DOMContentLoaded", () => {
       particles.forEach((p, idx) => {
         p.update();
         p.draw();
-        
+
         // Draw mesh linking lines if particles are highly proximate
         for (let j = idx + 1; j < particles.length; j++) {
           const other = particles[j];
@@ -441,7 +458,7 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ==========================================================================
      4. Interactive Mockup IDE Workspace Controller
      ========================================================================== */
-  
+
   const ideCode = document.getElementById("editor-code");
   const ideTabTitle = document.getElementById("ide-active-tab-title");
   const editorTabs = document.getElementById("editor-tabs");
@@ -453,7 +470,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // Simple syntax colorizer regex mapping
   function renderSyntaxHighlighting(codeString) {
     if (!codeString) return "";
-    
+
     return codeString
       .replace(/&/g, "&amp;")
       .replace(/</g, "&lt;")
@@ -473,9 +490,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // Load code contents
   function loadFileInEditor(filename) {
     if (!workspaceFiles[filename]) return;
-    
+
     currentFile = filename;
-    
+
     // Set tabs active
     const tabs = document.querySelectorAll(".editor-tab");
     tabs.forEach(tab => {
@@ -498,7 +515,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (ideTabTitle) ideTabTitle.textContent = filename;
     if (ideCode) ideCode.innerHTML = renderSyntaxHighlighting(workspaceFiles[filename]);
-    
+
     // Update line number counts
     const lineCount = workspaceFiles[filename].split("\n").length;
     const lineNumEl = document.getElementById("editor-line-numbers");
@@ -518,7 +535,7 @@ document.addEventListener("DOMContentLoaded", () => {
         tab.setAttribute("data-tab", file.name);
         tab.textContent = file.name;
         editorTabs.appendChild(tab);
-        
+
         tab.addEventListener("click", () => loadFileInEditor(file.name));
       });
     }
@@ -536,7 +553,7 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ==========================================================================
      5. Agent Simulation Runner (Typing & Execution)
      ========================================================================== */
-  
+
   const btnTrigger = document.getElementById("btn-trigger-agent");
   const btnReset = document.getElementById("btn-reset-agent");
   const terminalContent = document.getElementById("terminal-content");
@@ -544,7 +561,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const agentStatusDot = document.getElementById("agent-status-dot");
   const agentStatusText = document.getElementById("agent-status-text");
   const agentThoughts = document.getElementById("agent-thoughts");
-  
+
   let simulationActive = false;
   let textTimeout = null;
 
@@ -563,7 +580,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const promptInput = document.createElement("span");
     promptInput.className = "terminal-user-typing";
     promptInput.style.color = "#fff";
-    
+
     if (promptLine) {
       promptLine.innerHTML = `<span class="prompt-prefix">ajay@elevate-workspace:~$</span> `;
       promptLine.appendChild(promptInput);
@@ -571,10 +588,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     let charIdx = 0;
-    
+
     function nextChar() {
       if (!simulationActive) return;
-      
+
       if (charIdx < commandStr.length) {
         // Retrieve typing container in real-time to avoid boundary breaks
         const inputSpan = promptLine.querySelector(".terminal-user-typing");
@@ -596,14 +613,14 @@ document.addEventListener("DOMContentLoaded", () => {
   function runAgentProcess() {
     if (simulationActive) return;
     simulationActive = true;
-    
+
     // Clear terminal history & set indicator classes
     if (terminalContent && promptLine) {
       terminalContent.innerHTML = "";
       terminalContent.appendChild(promptLine);
     }
     appendTerminalLine("ELEVATE CLI v2.4.0 Initialized. Ready for task delegation.", "text-muted");
-    
+
     // Set status to active/busy
     if (agentStatusDot) {
       agentStatusDot.className = "pulse-indicator status-busy";
@@ -628,7 +645,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       if (currentStepIdx < steps.length) {
         const step = steps[currentStepIdx];
-        
+
         // Highlight active operation
         const activeOpId = `op-step-${currentStepIdx + 1}`;
         const activeOpEl = document.getElementById(activeOpId);
@@ -647,11 +664,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         // Print commands and step details in terminal
         appendTerminalLine(`\n[Operation] ${step.action}`, "text-muted");
-        
+
         // Simulate execution delay
         textTimeout = setTimeout(() => {
           if (!simulationActive) return;
-          
+
           // Print command responses
           const responseLines = step.terminal.split("\n");
           responseLines.forEach(line => appendTerminalLine(line));
@@ -685,11 +702,11 @@ document.addEventListener("DOMContentLoaded", () => {
         if (agentStatusText) agentStatusText.textContent = "Agent Idle";
         if (agentThoughts) agentThoughts.textContent = "Task pipeline completed successfully! Global workspace is active.";
         appendTerminalLine("\n✓ ELEVATE: Pipeline finished with 0 warnings or errors.", "status-ready");
-        
+
         if (promptLine) {
           promptLine.innerHTML = `<span class="prompt-prefix">ajay@elevate-workspace:~$</span> <span class="cursor-blink">_</span>`;
         }
-        
+
         simulationActive = false;
         if (btnTrigger) {
           btnTrigger.disabled = false;
@@ -709,17 +726,17 @@ document.addEventListener("DOMContentLoaded", () => {
   function resetAgentWorkspace() {
     simulationActive = false;
     clearTimeout(textTimeout);
-    
+
     if (agentStatusDot) agentStatusDot.className = "pulse-indicator status-ready";
     if (agentStatusText) agentStatusText.textContent = "Agent Idle";
     if (agentThoughts) agentThoughts.textContent = "Awaiting command. Click 'Run Agent Workflow' below to start simulating the workflow.";
-    
+
     if (terminalContent && promptLine) {
       terminalContent.innerHTML = "";
       terminalContent.appendChild(promptLine);
     }
     appendTerminalLine("ELEVATE CLI v2.4.0 Initialized. Ready for task delegation.", "text-muted");
-    
+
     if (promptLine) {
       promptLine.innerHTML = `<span class="prompt-prefix">ajay@elevate-workspace:~$</span> <span class="cursor-blink">_</span>`;
     }
@@ -743,7 +760,7 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ==========================================================================
      6. Storytelling Column Scroll Tracker & Observer
      ========================================================================== */
-  
+
   const scrollyTextContainer = document.getElementById("scrolly-text-container");
   const visualGlow = document.getElementById("visual-glow");
   const stageLabel = document.getElementById("stage-card-label");
@@ -755,7 +772,7 @@ document.addEventListener("DOMContentLoaded", () => {
   function updateVisualStageState(index) {
     const stepsData = config.scrollytelling?.steps || [];
     if (index < 0 || index >= stepsData.length) return;
-    
+
     const step = stepsData[index];
 
     // Shift radial color glows
@@ -780,10 +797,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (centerNode) {
       centerNode.style.transform = `rotate(${index * 45}deg)`;
-      centerNode.style.fill = index === 0 ? "rgba(66, 133, 244, 0.05)" : 
-                               index === 1 ? "rgba(234, 67, 53, 0.05)" :
-                               index === 2 ? "rgba(251, 188, 5, 0.05)" :
-                                             "rgba(52, 168, 83, 0.05)";
+      centerNode.style.fill = index === 0 ? "rgba(66, 133, 244, 0.05)" :
+        index === 1 ? "rgba(234, 67, 53, 0.05)" :
+          index === 2 ? "rgba(251, 188, 5, 0.05)" :
+            "rgba(52, 168, 83, 0.05)";
     }
   }
 
@@ -801,10 +818,10 @@ document.addEventListener("DOMContentLoaded", () => {
         if (entry.isIntersecting) {
           // Remove active classes from all siblings
           stepElements.forEach(el => el.classList.remove("active"));
-          
+
           // Set active element
           entry.target.classList.add("active");
-          
+
           // Map to index and synchronize right side stage elements
           const idx = Array.from(stepElements).indexOf(entry.target);
           updateVisualStageState(idx);
@@ -813,7 +830,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }, observerOptions);
 
     stepElements.forEach(step => storyObserver.observe(step));
-    
+
     // Initial stage synchronizer load
     updateVisualStageState(0);
   }
