@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="ELEVATE Admin Workspace - Edit landing page text, photos, and videos with live sync database settings.">
+  <title>ELEVATE Control Center — Dynamic Content Management</title>
+  
+  <!-- Google Fonts - Outfit for UI controls & Inter for labels -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  
+  <!-- Admin Stylesheet -->
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <!-- Floating pointer glow background matching main app -->
+  <div id="pointer-glow" class="pointer-glow" aria-hidden="true"></div>
+
+  <div class="admin-layout">
+    
+    <!-- Left Sidebar: Glass Navigation -->
+    <aside class="admin-sidebar" aria-label="Admin Navigation">
+      <div class="sidebar-brand">
+        <div class="logo-circle"></div>
+        <div class="brand-text">
+          <span class="brand-title">ELEVATE</span>
+          <span class="brand-sub">CONTROL CENTER</span>
+        </div>
+      </div>
+      
+      <nav class="sidebar-menu">
+        <button class="nav-btn active" data-tab="brand-hero">
+          <span class="btn-icon">✨</span> Overview & Hero
+        </button>
+        <button class="nav-btn" data-tab="workspace">
+          <span class="btn-icon">🧠</span> IDE Workspace
+        </button>
+        <button class="nav-btn" data-tab="features">
+          <span class="btn-icon">⚡</span> Features Grid
+        </button>
+        <button class="nav-btn" data-tab="scrollytelling">
+          <span class="btn-icon">🌊</span> Narrative Flow
+        </button>
+        <button class="nav-btn" data-tab="media">
+          <span class="btn-icon">🖼️</span> Media Assets
+        </button>
+      </nav>
+      
+      <div class="sidebar-footer">
+        <a href="/" class="btn-view-site" target="_blank">View Live Website ↗</a>
+        <div class="sync-status status-synced" id="global-sync-badge">
+          <span class="pulse-indicator"></span>
+          <span id="sync-text">Connected to DB</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Scroll Area -->
+    <main class="admin-main">
+      <header class="admin-header">
+        <div class="header-titles">
+          <h1 id="tab-headline">Overview & Hero Settings</h1>
+          <p id="tab-description">Modify branding properties, navigation triggers, and hero banner styling tags.</p>
+        </div>
+        
+        <div class="header-actions">
+          <button type="button" class="btn btn-save" id="btn-save-all">
+            <span class="btn-text">Save Changes</span>
+            <span class="glow-layer"></span>
+          </button>
+        </div>
+      </header>
+
+      <form id="admin-editor-form" autocomplete="off">
+        
+        <!-- ==========================================
+             TAB 1: BRAND & HERO SETTINGS
+             ========================================== -->
+        <section class="tab-pane active" id="tab-brand-hero">
+          
+          <!-- Card: Branding Info -->
+          <div class="form-card">
+            <div class="card-header">
+              <h2 class="card-title">Corporate Branding</h2>
+              <p class="card-desc">Set header logo strings, navigation links, and primary CTA properties.</p>
+            </div>
+            
+            <div class="grid-2-col">
+              <div class="form-group">
+                <label for="brandName">Brand Display Name</label>
+                <input type="text" id="brandName" name="brandName" placeholder="ELEVATE">
+              </div>
+              <div class="form-group">
+                <label for="brandLogo">Logo Text</label>
+                <input type="text" id="brandLogo" name="brandLogo" placeholder="ELEVATE">
+              </div>
+              <div class="form-group">
+                <label for="brandCtaText">Navbar Button Label</label>
+                <input type="text" id="brandCtaText" name="brandCtaText" placeholder="Launch App">
+              </div>
+              <div class="form-group">
+                <label for="brandCtaHref">Navbar Button Action Link</label>
+                <input type="text" id="brandCtaHref" name="brandCtaHref" placeholder="#workspace">
+              </div>
+            </div>
+          </div>
+
+          <!-- Card: Hero Contents -->
+          <div class="form-card">
+            <div class="card-header">
+              <h2 class="card-title">Hero Section Banner</h2>
+              <p class="card-desc">Adjust the main headings, custom gradient glow background, and description.</p>
+            </div>
+            
+            <div class="grid-2-col">
+              <div class="form-group">
+                <label for="heroBadge">Announcement Badge Text</label>
+                <input type="text" id="heroBadge" name="heroBadge" placeholder="NOW IN PREVIEW">
+              </div>
+              <div class="form-group">
+                <label for="heroTitlePrefix">Title (Regular Prefix)</label>
+                <input type="text" id="heroTitlePrefix" name="heroTitlePrefix" placeholder="Build with">
+              </div>
+              <div class="form-group">
+                <label for="heroTitleGlow">Title (Glowing Suffix)</label>
+                <input type="text" id="heroTitleGlow" name="heroTitleGlow" placeholder="Zero Friction">
+              </div>
+              <div class="form-group">
+                <label for="heroGlowColor">Ambient Background Radial Glow (CSS HSL/RGBA)</label>
+                <input type="text" id="heroGlowColor" name="heroGlowColor" placeholder="hsla(260, 80%, 65%, 0.3)">
+              </div>
+              <div class="form-group span-full">
+                <label for="heroDesc">Hero Subheading Paragraph Text</label>
+                <textarea id="heroDesc" name="heroDesc" rows="3" placeholder="Experience the first highly-fluid developer interface..."></textarea>
+              </div>
+              <div class="form-group">
+                <label for="heroPrimaryCta">Primary Button Label</label>
+                <input type="text" id="heroPrimaryCta" name="heroPrimaryCta" placeholder="Get Started Free">
+              </div>
+              <div class="form-group">
+                <label for="heroSecondaryCta">Secondary Button Label</label>
+                <input type="text" id="heroSecondaryCta" name="heroSecondaryCta" placeholder="Read Documentation">
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             TAB 2: WORKSPACE SIMULATOR SETTINGS
+             ========================================== -->
+        <section class="tab-pane" id="tab-workspace">
+          
+          <div class="form-card">
+            <div class="card-header">
+              <h2 class="card-title">Interactive Workspace Console</h2>
+              <p class="card-desc">Modify settings for the immersive agentic IDE mockup demo.</p>
+            </div>
+            
+            <div class="grid-2-col">
+              <div class="form-group">
+                <label for="workspaceTitle">Workspace Section Title</label>
+                <input type="text" id="workspaceTitle" name="workspaceTitle" placeholder="Immersive Workspace Simulator">
+              </div>
+              <div class="form-group">
+                <label for="workspaceSub">Workspace Section Subtitle</label>
+                <input type="text" id="workspaceSub" name="workspaceSub" placeholder="Watch Elevate's agents think, code, test, and deploy in real-time.">
+              </div>
+              
+              <div class="form-group span-full">
+                <label for="workspaceFileTree">File Explorer Items (JSON Tree Array)</label>
+                <textarea id="workspaceFileTree" name="workspaceFileTree" rows="4" class="code-font" placeholder="[...]"></textarea>
+                <span class="field-hint">Contains keys: name (string), icon (emoji), active (boolean).</span>
+              </div>
+              
+              <div class="form-group span-full">
+                <label for="workspaceCodeFiles">Simulated Editor Files & Contents (JSON Key-Value)</label>
+                <textarea id="workspaceCodeFiles" name="workspaceCodeFiles" rows="6" class="code-font" placeholder="{...}"></textarea>
+                <span class="field-hint">Map filenames to their mock editor text contents.</span>
+              </div>
+              
+              <div class="form-group span-full">
+                <label for="workspaceAgentSteps">Agent Simulation Workflow Steps (JSON Array)</label>
+                <textarea id="workspaceAgentSteps" name="workspaceAgentSteps" rows="8" class="code-font" placeholder="[...]"></textarea>
+                <span class="field-hint">Array of steps containing keys: thought, action, terminal.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             TAB 3: FEATURES GRID SETTINGS
+             ========================================== -->
+        <section class="tab-pane" id="tab-features">
+          
+          <div class="features-headline-row">
+            <h2 class="section-subtitle">Features Grid Collection</h2>
+            <button type="button" class="btn btn-action" id="btn-add-feature">+ Create Feature Card</button>
+          </div>
+
+          <!-- Feature Cards Grid -->
+          <div class="admin-features-grid" id="admin-features-container">
+            <!-- Loaded dynamically in JavaScript -->
+          </div>
+        </section>
+
+        <!-- ==========================================
+             TAB 4: NARRATIVE FLOW (SCROLLYTELLING)
+             ========================================== -->
+        <section class="tab-pane" id="tab-scrollytelling">
+          
+          <div class="form-card">
+            <div class="card-header">
+              <h2 class="card-title">Scrollytelling Content Blocks</h2>
+              <p class="card-desc">Configure the scrollytelling panels. These are displayed sequentially on scroll.</p>
+            </div>
+            
+            <div class="grid-2-col">
+              <div class="form-group">
+                <label for="scrollyTitle">Narrative Section Title</label>
+                <input type="text" id="scrollyTitle" name="scrollyTitle" placeholder="Interactive Storytelling Flow">
+              </div>
+              <div class="form-group">
+                <label for="scrollySub">Narrative Section Subtitle</label>
+                <input type="text" id="scrollySub" name="scrollySub" placeholder="Scroll slowly to see components dynamically morph.">
+              </div>
+              
+              <div class="form-group span-full">
+                <label for="scrollySteps">Scrolling Milestones Steps (JSON Array)</label>
+                <textarea id="scrollySteps" name="scrollySteps" rows="10" class="code-font" placeholder="[...]"></textarea>
+                <span class="field-hint">Array of panels containing keys: id, label, title, description, glowColor.</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==========================================
+             TAB 5: MEDIA ASSETS MANAGER
+             ========================================== -->
+        <section class="tab-pane" id="tab-media">
+          
+          <div class="grid-2-col-asymmetric">
+            
+            <!-- Left panel: File Uploader Card -->
+            <div class="form-card">
+              <div class="card-header">
+                <h2 class="card-title">Upload Media Asset</h2>
+                <p class="card-desc">Select or drag photos and mp4 videos into this workspace. Maximum file size: 50MB.</p>
+              </div>
+              
+              <div class="upload-dropzone" id="upload-dropzone">
+                <div class="dropzone-content">
+                  <span class="dropzone-icon">☁️</span>
+                  <p class="dropzone-text">Drag and drop file here, or <span class="browse-link">browse files</span></p>
+                  <span class="dropzone-limits">Supported formats: JPG, PNG, GIF, SVG, WEBP, MP4, WEBM</span>
+                </div>
+                <input type="file" id="media-file-input" style="display: none;" accept="image/*,video/*">
+              </div>
+              
+              <div class="form-group" style="margin-top: 20px;">
+                <label for="media-purpose-input">Asset Purpose (Label/Section Key)</label>
+                <input type="text" id="media-purpose-input" placeholder="e.g. hero-photo, feature-video">
+                <span class="field-hint">Helps identify where to map this item in your frontend cards.</span>
+              </div>
+              
+              <div class="upload-progress-container" id="upload-progress-container" style="display: none;">
+                <div class="progress-info-row">
+                  <span class="progress-filename" id="progress-filename-lbl">file.mp4</span>
+                  <span class="progress-pct" id="progress-pct-lbl">0%</span>
+                </div>
+                <div class="progress-bar-track">
+                  <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%;"></div>
+                </div>
+              </div>
+
+              <button type="button" class="btn btn-action span-full" style="margin-top: 15px;" id="btn-submit-upload">Upload Asset</button>
+            </div>
+            
+            <!-- Right panel: Media Library Grid -->
+            <div class="media-library-panel">
+              <div class="card-header">
+                <h2 class="card-title">Static Assets Library</h2>
+                <p class="card-desc">A log of all uploaded file paths currently residing in the backend SQLite workspace.</p>
+              </div>
+              
+              <div class="media-library-grid" id="media-library-container">
+                <!-- Dynamically loaded -->
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </form>
+    </main>
+
+  </div>
+
+  <!-- Notification Banner -->
+  <div class="toast-notification" id="toast-notification" role="status" aria-live="polite">
+    <span class="toast-icon">✓</span>
+    <span class="toast-message" id="toast-message">Workspace changes successfully compiled!</span>
+  </div>
+
+  <!-- Modal Dialog: Create Feature Card -->
+  <div class="modal-overlay" id="feature-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="feature-modal-title">Create Feature Card</h3>
+        <button type="button" class="btn-close-modal" id="btn-close-feature-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="feature-modal-form" autocomplete="off">
+          <input type="hidden" id="feat-id">
+          
+          <div class="form-group">
+            <label for="feat-title">Card Title</label>
+            <input type="text" id="feat-title" required placeholder="e.g. Real-Time Engine">
+          </div>
+          
+          <div class="form-group">
+            <label for="feat-desc">Card Description</label>
+            <textarea id="feat-desc" rows="3" required placeholder="Describe the feature details..."></textarea>
+          </div>
+          
+          <div class="grid-2-col">
+            <div class="form-group">
+              <label for="feat-icon">Icon Emoji/Symbol</label>
+              <input type="text" id="feat-icon" placeholder="✨">
+            </div>
+            <div class="form-group">
+              <label for="feat-color">Accent Color HSL (H, S%, L%)</label>
+              <input type="text" id="feat-color" placeholder="217, 89%, 61%">
+            </div>
+            <div class="form-group">
+              <label for="feat-delay">Reveal Delay (seconds)</label>
+              <input type="text" id="feat-delay" placeholder="0s">
+            </div>
+            <div class="form-group">
+              <label for="feat-order">Sorting Order Index</label>
+              <input type="number" id="feat-order" placeholder="1">
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="btn-cancel-feature">Cancel</button>
+        <button type="button" class="btn btn-action" id="btn-save-feature">Save Feature Card</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Scripts -->
+  <script src="admin.js"></script>
+</body>
+</html>

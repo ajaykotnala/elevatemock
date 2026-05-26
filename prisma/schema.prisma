@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+// Singleton model representing the global site layout, values, and settings
+model SiteConfig {
+  id             String    @id @default("site-config")
+  brandName      String    @default("ELEVATE")
+  brandLogo      String    @default("ELEVATE")
+  brandCtaText   String    @default("Launch App")
+  brandCtaHref   String    @default("#")
+  
+  // JSON arrays/objects representing navigation menus & legal links
+  navLinks         String    @default("[]") // [{text, href}]
+  footerLinks      String    @default("[]") // [{text, href}]
+  footerCopyright  String    @default("© 2026 ELEVATE. All rights reserved.")
+  
+  // Hero section contents
+  heroBadge        String    @default("PREVIEW")
+  heroTitlePrefix  String    @default("Build with")
+  heroTitleGlow    String    @default("Zero Friction")
+  heroDesc         String    @default("Experience the first highly-fluid developer interface designed with anti-gravity mechanics.")
+  heroPrimaryCta   String    @default("Get Started Free")
+  heroSecondaryCta String    @default("Read Documentation")
+  heroGlowColor    String    @default("hsla(260, 80%, 65%, 0.3)")
+  
+  // Mock Workspace IDE settings
+  workspaceTitle      String    @default("Immersive Workspace Simulator")
+  workspaceSub        String    @default("Watch Elevate's agents think, code, test, and deploy in real-time.")
+  workspaceFileTree   String    @default("[]") // JSON tree structure
+  workspaceCodeFiles  String    @default("{}") // JSON filename-to-code map
+  workspaceAgentSteps String    @default("[]") // JSON steps list
+  
+  // Scrollytelling milestones
+  scrollyTitle     String    @default("Interactive Storytelling Flow")
+  scrollySub       String    @default("Scroll slowly to see how modern web components dynamically morph and lock onto narrative milestones.")
+  scrollySteps     String    @default("[]") // JSON representation of scrolly steps
+  
+  updatedAt        DateTime  @updatedAt
+}
+
+// Stores list-based components that are easily CRUD-able (e.g. Feature Cards or Grid Cards)
+model ContentItem {
+  id          String   @id @default(uuid())
+  type        String   @default("feature") // e.g., "feature", "statistic", "project"
+  title       String
+  description String
+  icon        String?  // Optional emoji/symbol
+  color       String?  // Optional style token (e.g., custom HSL)
+  delay       String?  // Animation layout order
+  order       Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+// Registers custom media assets uploaded by the user
+model MediaAsset {
+  id           String   @id @default(uuid())
+  filename     String
+  originalName String
+  url          String   // Static path: "/uploads/filename.mp4"
+  mimeType     String   // e.g. "image/png" or "video/mp4"
+  size         Int
+  purpose      String   // e.g. "hero-photo", "feature-video"
+  createdAt    DateTime @default(now())
+}
